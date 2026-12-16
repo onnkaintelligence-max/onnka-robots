@@ -1,0 +1,22 @@
+name: verifier la cle
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          K: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os, base64, json
+          k = os.environ.get("K", "").strip()
+          print("longueur:", len(k), "| debut:", k[:3], "| espaces/retours:", k != os.environ.get("K",""))
+          if k.startswith("sb_"):
+              print("type: nouvelle cle", k.split("_")[1])
+          else:
+              try:
+                  p = k.split(".")[1]; p += "=" * (-len(p) % 4)
+                  print("role:", json.loads(base64.urlsafe_b64decode(p)).get("role"))
+              except Exception as e:
+                  print("illisible:", e)
+          PY
