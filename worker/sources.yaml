@@ -1,0 +1,312 @@
+# Onnka — sources read by the robots.
+# active: false  → kept for later (partnership or key needed).
+# Before activating a source: read its robots.txt and terms of use, then set terms_checked: true.
+# reliability: A official source · B recognised media/platform · C other.
+
+jobs:
+  - id: reliefweb
+    name: ReliefWeb (ONU OCHA)
+    method: reliefweb            # needs RELIEFWEB_APPNAME (free, request at https://apidoc.reliefweb.int)
+    reliability: A
+    active: true
+    terms_checked: true
+
+  # Company career boards (public ATS APIs, published by the employers for job aggregators).
+  # Only offers located in Africa and centred on data / AI are kept (see normalize.py).
+  # Boards seen hiring data profiles in Africa (checked December 2026):
+  - { id: "greenhouse:paystack", name: Paystack, method: greenhouse, board: paystack, reliability: A, active: true }
+  - { id: "greenhouse:acumen", name: Acumen, method: greenhouse, board: acumen, reliability: A, active: true }
+  - { id: "greenhouse:alxafrica", name: ALX Africa, method: greenhouse, board: alxafrica, reliability: A, active: true }
+  - { id: "greenhouse:oneacrefundnigeria", name: One Acre Fund, method: greenhouse, board: oneacrefundnigeria, reliability: A, active: true }
+  - { id: "greenhouse:educate", name: Educate!, method: greenhouse, board: educate, reliability: A, active: true }
+  - { id: "lever:yassir", name: Yassir, method: lever, board: Yassir, reliability: A, active: true }
+  # Other employers active in Africa. Board names follow each ATS's usual pattern; a board that does not
+  # exist simply returns nothing (logged as "not found"), so this list can be pruned from the robot logs.
+  - { id: "greenhouse:flutterwave", name: Flutterwave, method: greenhouse, board: flutterwave, reliability: A, active: true }
+  - { id: "greenhouse:chippercash", name: Chipper Cash, method: greenhouse, board: chippercash, reliability: A, active: true }
+  - { id: "greenhouse:moniepoint", name: Moniepoint, method: greenhouse, board: moniepoint, reliability: A, active: true }
+  - { id: "greenhouse:kuda", name: Kuda, method: greenhouse, board: kuda, reliability: A, active: true }
+  - { id: "greenhouse:andela", name: Andela, method: greenhouse, board: andela, reliability: A, active: true }
+  - { id: "greenhouse:sunking", name: Sun King, method: greenhouse, board: sunking, reliability: A, active: true }
+  - { id: "greenhouse:mkopa", name: M-KOPA, method: greenhouse, board: mkopa, reliability: A, active: true }
+  - { id: "greenhouse:yoco", name: Yoco, method: greenhouse, board: yoco, reliability: A, active: true }
+  - { id: "greenhouse:luno", name: Luno, method: greenhouse, board: luno, reliability: A, active: true }
+  - { id: "greenhouse:tymebank", name: TymeBank, method: greenhouse, board: tymebank, reliability: A, active: true }
+  - { id: "greenhouse:carry1st", name: Carry1st, method: greenhouse, board: carry1st, reliability: A, active: true }
+  - { id: "greenhouse:cellulant", name: Cellulant, method: greenhouse, board: cellulant, reliability: A, active: true }
+  - { id: "greenhouse:instadeep", name: InstaDeep, method: greenhouse, board: instadeep, reliability: A, active: true }
+  - { id: "greenhouse:oneacrefund", name: One Acre Fund, method: greenhouse, board: oneacrefund, reliability: A, active: true }
+  - { id: "greenhouse:dlight", name: d.light, method: greenhouse, board: dlight, reliability: A, active: true }
+  - { id: "greenhouse:bboxx", name: Bboxx, method: greenhouse, board: bboxx, reliability: A, active: true }
+  - { id: "greenhouse:clickatell", name: Clickatell, method: greenhouse, board: clickatell, reliability: A, active: true }
+  - { id: "greenhouse:pula", name: Pula, method: greenhouse, board: pula, reliability: A, active: true }
+  - { id: "greenhouse:newglobe", name: NewGlobe, method: greenhouse, board: newglobe, reliability: A, active: true }
+  - { id: "lever:zipline", name: Zipline, method: lever, board: flyzipline, reliability: A, active: true }
+  - { id: "lever:foundersfactoryafrica", name: Founders Factory Africa, method: lever, board: foundersfactoryafrica, reliability: A, active: true }
+  - { id: "greenhouse:wavemm1", name: Wave, method: greenhouse, board: wavemm1, reliability: A, active: true }
+  - { id: "greenhouse:artefactlinkedin", name: Artefact, method: greenhouse, board: artefactlinkedin, reliability: A, active: true }
+  - { id: "greenhouse:flyzipline", name: Zipline, method: greenhouse, board: flyzipline, reliability: A, active: true }
+  - { id: "lever:dlocal", name: dLocal, method: lever, board: dlocal, reliability: A, active: true }
+  - { id: "smartrecruiters:talent2africa", name: Talent2Africa, method: smartrecruiters, board: TALENT2AFRICA, reliability: A, active: true }
+  - { id: "smartrecruiters:ajua", name: Ajua, method: smartrecruiters, board: Ajua, reliability: A, active: true }
+  - { id: "ashby:m-kopa", name: M-KOPA, method: ashby, board: m-kopa, reliability: A, active: true }
+  - { id: "lever:mpharma", name: mPharma, method: lever, board: mpharma, reliability: A, active: true }
+  - { id: "lever:gozem", name: Gozem, method: lever, board: gozem, reliability: A, active: true }
+  - { id: "ashby:lemfi", name: LemFi, method: ashby, board: lemfi, reliability: A, active: true }
+  - { id: "ashby:raenest", name: Raenest, method: ashby, board: raenest, reliability: A, active: true }
+  - { id: "workable:cloudfactory", name: CloudFactory, method: workable, board: cloudfactory, reliability: A, active: true }
+  - { id: "workable:kasha", name: Kasha, method: workable, board: kasha, reliability: A, active: true }
+  - { id: "smartrecruiters:jumia", name: Jumia, method: smartrecruiters, board: Jumia, reliability: A, active: true }
+
+  # ReliefWeb public RSS of data jobs (no key needed; the API source above needs RELIEFWEB_APPNAME).
+  - { id: "rss:reliefweb-data", name: ReliefWeb, method: rss, url: "https://reliefweb.int/jobs/rss.xml?search=data", reliability: A, language: en, active: true, max: 200 }
+  - { id: "rss:reliefweb-statistics", name: ReliefWeb, method: rss, url: "https://reliefweb.int/jobs/rss.xml?search=statistics", reliability: A, language: en, active: true, max: 200 }
+  - { id: "rss:reliefweb-gis", name: ReliefWeb, method: rss, url: "https://reliefweb.int/jobs/rss.xml?search=GIS", reliability: A, language: en, active: true, max: 200 }
+  - { id: "rss:reliefweb-meal", name: ReliefWeb, method: rss, url: "https://reliefweb.int/jobs/rss.xml?search=MEAL", reliability: A, language: en, active: true, max: 200 }
+  - { id: "rss:reliefweb-monitoring-evaluation", name: ReliefWeb, method: rss, url: "https://reliefweb.int/jobs/rss.xml?search=%22monitoring%20and%20evaluation%22", reliability: A, language: en, active: true, max: 200 }
+  - { id: "rss:reliefweb-information-management", name: ReliefWeb, method: rss, url: "https://reliefweb.int/jobs/rss.xml?search=%22information%20management%22", reliability: A, language: en, active: true, max: 200 }
+  - { id: "rss:reliefweb-database", name: ReliefWeb, method: rss, url: "https://reliefweb.int/jobs/rss.xml?search=database", reliability: A, language: en, active: true, max: 200 }
+  - { id: "rss:reliefweb-analyst", name: ReliefWeb, method: rss, url: "https://reliefweb.int/jobs/rss.xml?search=analyst", reliability: A, language: en, active: true, max: 200 }
+  - { id: "rss:reliefweb-digital", name: ReliefWeb, method: rss, url: "https://reliefweb.int/jobs/rss.xml?search=digital", reliability: A, language: en, active: true, max: 200 }
+  - { id: "rss:reliefweb-ict", name: ReliefWeb, method: rss, url: "https://reliefweb.int/jobs/rss.xml?search=ICT", reliability: A, language: en, active: true, max: 200 }
+  - { id: "rss:reliefweb-suivi-evaluation", name: ReliefWeb, method: rss, url: "https://reliefweb.int/jobs/rss.xml?search=%22suivi%20et%20%C3%A9valuation%22", reliability: A, language: en, active: true, max: 200 }
+  - { id: "rss:reliefweb-donnees", name: ReliefWeb, method: rss, url: "https://reliefweb.int/jobs/rss.xml?search=donn%C3%A9es", reliability: A, language: en, active: true, max: 200 }
+
+  # Job search engines with an official API (free keys, set as GitHub secrets). Each covers many country sites.
+  # Remote jobs reserved to residents of a few countries including an African one (public API, apply link kept unchanged,
+  # source linked on each page, no JobPosting markup for these listings, removed when they expire).
+  - id: himalayas
+    name: Himalayas
+    method: himalayas
+    url: "https://himalayas.app/jobs"
+    reliability: B
+    language: en
+    every_hours: 6             # the robots run every 3 hours: this source runs every other time (0h, 6h, 12h, 18h UTC)
+    countries: [Nigeria, Kenya, South Africa, Egypt, Morocco, Ghana, "Cote d'Ivoire", Senegal, Rwanda, Uganda, Tanzania, Ethiopia]
+    queries: [data, "machine learning"]
+    notes: "Télétravail ouvert aux résidents de pays africains"
+  # Talent.com publisher programme: francophone Africa first. Needs TALENT_PUBLISHER_ID (GitHub secret).
+  - id: talent
+    name: Talent.com
+    method: talent
+    url: "https://www.talent.com"
+    reliability: B
+    language: fr
+    places: ["ci:Abidjan", "sn:Dakar", "cm:Douala", "cm:Yaoundé", "bj:Cotonou", "bf:Ouagadougou", "tg:Lomé", "ml:Bamako", "ne:Niamey",
+             "gn:Conakry", "cd:Kinshasa", "cg:Brazzaville", "ga:Libreville", "mg:Antananarivo", "ma:Casablanca", "ma:Rabat", "tn:Tunis", "dz:Alger"]
+    keywords: [data, "data analyst", "data scientist", "intelligence artificielle", statisticien, "business intelligence"]
+    notes: "Offres d'Afrique francophone via le programme éditeur de Talent.com"
+  - id: careerjet
+    name: Careerjet
+    method: careerjet          # needs CAREERJET_API_KEY (free publisher account)
+    reliability: B
+    active: true
+    every_hours: 3
+    locales: [fr_CI, fr_SN, fr_CM, fr_BJ, fr_TG, fr_BF, fr_ML, en_NG, en_GH, en_KE, en_ZA, fr_MA, ar_EG, en_RW, en_UG, en_TZ]
+    keywords: ["data analyst", "data scientist", "data engineer", "business intelligence", "machine learning", "statisticien"]
+  - id: jooble
+    name: Jooble
+    method: jooble             # needs JOOBLE_KEYS="ng:KEY,gh:KEY" (one free key per country site, 100 requests a day each)
+    reliability: B
+    active: true
+    every_hours: 6
+    keywords: ["data analyst", "data scientist", "data engineer", "business intelligence"]
+    locations: { ng: Nigeria, gh: Ghana, ci: "Côte d'Ivoire", sn: "Sénégal", ke: Kenya, za: South Africa, ma: Maroc, eg: Egypt }
+
+  # Add more the same way (workable: apply.workable.com/<board>):
+  # - { id: "greenhouse:BOARD", name: "Company", method: greenhouse, board: BOARD, active: true }
+  # - { id: "lever:COMPANY", name: "Company", method: lever, board: COMPANY, active: true }
+  # - { id: "ashby:ORG", name: "Company", method: ashby, board: ORG, active: true }
+  # - { id: "smartrecruiters:ID", name: "Company", method: smartrecruiters, board: ID, active: true }
+  # - { id: "workable:ACCOUNT", name: "Company", method: workable, board: ACCOUNT, active: true }
+
+  # Job sites publishing schema.org JobPosting (Google for Jobs). Partnership requested first, see docs/SOURCES.md.
+  # Employers' own sites in francophone Africa (official feeds or schema.org JobPosting, the apply link stays theirs).
+  - { id: "rss:bad-postes", name: "Banque africaine de développement", company: "Banque africaine de développement", method: rss, url: "https://www.afdb.org/fr/about-us/careers/current-vacancies/rss", language: fr, reliability: A, active: true, notes: "Flux officiel des postes vacants" }
+  - { id: "rss:bad-consultants", name: "Banque africaine de développement (consultants)", company: "Banque africaine de développement", method: rss, url: "https://www.afdb.org/fr/about-us/careers/current-vacancies/consultants/rss", language: fr, reliability: A, active: true, notes: "Flux officiel des postes de consultants" }
+  - id: orange-jobs
+    name: Orange (orange.jobs)
+    method: jsonld
+    sitemap: https://orange.jobs/fr/fr/sitemap_index.xml
+    pattern: "(?i)/job/[^/]+/[^/]*(data|donnee|analy|scien|intelligence|machine|learning|-ia-|-ia$|-bi-|statisti|-ml-|-ai-)"
+    max: 80
+    every_hours: 6
+    reliability: A
+    language: fr
+    active: true
+    notes: "Offres data et IA d'Orange, gardées seulement quand le poste est en Afrique"
+  - id: simoon-cv
+    name: Simoon CV
+    method: jsonld
+    sitemap: https://simoon-cv.com/sitemap-offres.xml
+    max_children: 10
+    pattern: "(?i)/emplois/offre/[^/]*(data|donnee|statisti|biostat|econometr|intelligence-artificielle|machine-learning|deep-learning|-ia-|-ai-|-ml-|business-intelligence|-bi-|power-bi|big-data|scientifique-des|scientist|analyste-(de-|des-)?donn|analyste-bi|-sig-|geomati|mlops|-llm|-nlp|datawarehouse|-etl-|reporting)"
+    max: 100
+    delay: 1.0
+    reliability: B
+    language: fr
+    active: true
+    notes: "Grand site d'emploi francophone (Côte d'Ivoire, Sénégal, Cameroun, Bénin...). Pages ouvertes aux robots, données JobPosting publiques"
+  - id: projobivoire
+    name: ProJobIvoire
+    method: jsonld
+    sitemap: https://projobivoire.com/sitemap_index.xml
+    max_children: 20
+    pattern: "(?i)projobivoire\\.com/jobs/[^/]*(data|donnee|statisti|biostat|econometr|intelligence-artificielle|machine-learning|deep-learning|-ia-|-ai-|business-intelligence|-bi-|power-bi|big-data|scientist|analyste-(de-|des-)?donn|-sig-|geomati|mlops|datawarehouse|-etl-)"
+    max: 60
+    delay: 2.0
+    link_only: true
+    reliability: B
+    language: fr
+    active: true
+    notes: "Robots.txt autorise l'indexation façon moteur de recherche (titre, court extrait, lien). Mentions légales : pas de reproduction des textes. On ne garde donc que titre, entreprise, lieu, dates et lien."
+  - id: africatalents
+    name: AfricaTalents
+    method: jsonld
+    listing: https://www.africatalents.com/offres-d-emplois   # to confirm with the partner
+    pattern: /offre
+    reliability: B
+    active: false
+    notes: "Réseau de 37 sites pays : demander un flux ou une API (partenariat)."
+  - id: rekrute
+    name: ReKrute (Maroc)
+    method: jsonld
+    listing: https://www.rekrute.com/offres.html
+    pattern: /offre-emploi
+    reliability: B
+    active: false
+    notes: "Partenariat à demander avant activation."
+  - id: wuzzuf
+    name: Wuzzuf (Égypte)
+    method: jsonld
+    listing: https://wuzzuf.net/search/jobs/?q=data
+    pattern: /jobs/p/
+    reliability: B
+    active: false
+    notes: "Partenariat à demander avant activation."
+  - id: ethiojobs
+    name: Ethiojobs (Éthiopie)
+    method: jsonld
+    listing: https://ethiojobs.net/jobs
+    pattern: /jobs/
+    reliability: B
+    active: false
+    notes: "Partenariat à demander avant activation."
+
+news:
+  # GDELT watches the press of every country, in every language: one query per African region (54 countries),
+  # plus world queries. Headlines only; each item links to the local outlet.
+  - id: gdelt
+    name: GDELT
+    method: gdelt
+    reliability: C
+    active: true
+    timespan: 6h
+    region_keywords: '("artificial intelligence" OR "intelligence artificielle" OR "data center" OR cybersecurity OR "big data")'
+    keywords: '("intelligence artificielle" OR "artificial intelligence" OR "inteligência artificial" OR "machine learning" OR "big data" OR "data center" OR "centre de données" OR "données personnelles" OR "data protection" OR "transformation numérique" OR "digital transformation" OR cybersécurité OR cybersecurity OR "data science" OR "open data")'
+    queries:
+      - '("intelligence artificielle" OR "artificial intelligence" OR "data center" OR "data protection" OR "data science") (Afrique OR Africa OR África) sourcelang:english'
+      - '("intelligence artificielle" OR "données personnelles" OR "centre de données" OR "science des données") (Afrique OR africain) sourcelang:french'
+  - { id: "rss:techcabal", name: TechCabal, method: rss, url: "https://techcabal.com/feed/", reliability: B, language: en, active: true }
+  - { id: "rss:techpoint", name: Techpoint Africa, method: rss, url: "https://techpoint.africa/feed/", reliability: B, language: en, active: false, notes: "feed refuses robots (HTTP 403) — ask for access" }
+  - { id: "rss:disruptafrica", name: Disrupt Africa, method: rss, url: "https://disrupt-africa.com/feed/", reliability: B, language: en, active: true }
+  - { id: "rss:weetracker", name: WeeTracker, method: rss, url: "https://weetracker.com/feed/", reliability: B, language: en, active: true }
+  - { id: "rss:digitalbusinessafrica", name: Digital Business Africa, method: rss, url: "https://www.digitalbusiness.africa/feed/", reliability: B, language: fr, active: true }
+  - { id: "rss:afriqueitnews", name: Afrique IT News, method: rss, url: "https://afriqueitnews.com/feed/", reliability: B, language: fr, active: true }
+  # Africa — tech and digital media (checked 1 Dec 2026)
+  - { id: "rss:techafricanews", name: TechAfrica News, method: rss, url: "https://techafricanews.com/feed/", reliability: B, language: en, active: true }
+  - { id: "rss:thecondia", name: Condia, method: rss, url: "https://thecondia.com/feed/", reliability: B, language: en, active: true }
+  - { id: "rss:ciomag", name: CIO Mag, method: rss, url: "https://cio-mag.com/feed/", reliability: B, language: fr, active: true }
+  - { id: "rss:socialnetlink", name: Socialnetlink, method: rss, url: "https://www.socialnetlink.org/feed/", reliability: B, language: fr, active: true }
+  # World — data & AI media
+  - { id: "rss:techcrunch-ai", name: TechCrunch, method: rss, url: "https://techcrunch.com/category/artificial-intelligence/feed/", reliability: B, language: en, active: true }
+  - { id: "rss:mittr-ai", name: MIT Technology Review, method: rss, url: "https://www.technologyreview.com/topic/artificial-intelligence/feed", reliability: B, language: en, active: true }
+  - { id: "rss:actuia", name: ActuIA, method: rss, url: "https://www.actuia.com/feed/", reliability: B, language: fr, active: true }
+  - { id: "rss:kdnuggets", name: KDnuggets, method: rss, url: "https://www.kdnuggets.com/feed", reliability: B, language: en, active: true }
+  # World — official announcements of the main AI and data players (level A: the source is the company itself)
+  - { id: "rss:openai", name: OpenAI, method: rss, url: "https://openai.com/news/rss.xml", reliability: A, language: en, active: true }
+  - { id: "rss:google-ai", name: Google AI, method: rss, url: "https://blog.google/technology/ai/rss/", reliability: A, language: en, active: true }
+  - { id: "rss:huggingface", name: Hugging Face, method: rss, url: "https://huggingface.co/blog/feed.xml", reliability: A, language: en, active: true }
+  - { id: "rss:restofworld", name: Rest of World, method: rss, url: "https://restofworld.org/feed/latest", reliability: B, language: en, active: true }
+  - { id: "rss:lmi-data-ia", name: Le Monde Informatique, method: rss, url: "https://www.lemondeinformatique.fr/flux-rss/thematique/intelligence-artificielle/rss.xml", reliability: B, language: fr, active: true }
+  - { id: "rss:deepmind", name: Google DeepMind, method: rss, url: "https://deepmind.google/blog/rss.xml", reliability: A, language: en, active: true }
+  - { id: "rss:aws-ml", name: AWS Machine Learning, method: rss, url: "https://aws.amazon.com/blogs/machine-learning/feed/", reliability: A, language: en, active: true }
+  - { id: "rss:databricks", name: Databricks, method: rss, url: "https://www.databricks.com/feed", reliability: A, language: en, active: true }
+  - { id: "rss:techcentral", name: TechCentral, method: rss, url: "https://techcentral.co.za/feed/", reliability: B, language: en, active: true }
+  - { id: "rss:techtrendske", name: TechTrendsKE, method: rss, url: "https://techtrendske.co.ke/feed/", reliability: B, language: en, active: true }
+  - { id: "rss:techfocus24", name: TechFocus24, method: rss, url: "https://techfocus24.com/feed/", reliability: B, language: en, active: true }
+  - { id: "rss:menosfios", name: Menos Fios, method: rss, url: "https://www.menosfios.com/feed/", reliability: B, language: pt, active: true }
+  - { id: "rss:wamda", name: Wamda, method: rss, url: "https://www.wamda.com/feed", reliability: B, language: en, active: true }
+  - { id: "rss:financialafrik", name: Financial Afrik, method: rss, url: "https://www.financialafrik.com/feed/", reliability: B, language: fr, active: true }
+  # One more outlet per country where coverage was missing (checked 1 Dec 2026); general news is filtered by the AI score
+  - { id: "rss:techzim", name: Techzim, method: rss, url: "https://www.techzim.co.zw/feed/", reliability: B, language: en, country: Zimbabwe, active: true }
+  - { id: "rss:techjaja", name: Techjaja, method: rss, url: "https://techjaja.com/feed/", reliability: B, language: en, country: Ouganda, active: true }
+  - { id: "rss:tekiano", name: Tekiano, method: rss, url: "https://www.tekiano.com/feed/", reliability: B, language: fr, country: Tunisie, active: true }
+  - { id: "rss:ktpress", topic_filter: true, name: KT Press, method: rss, url: "https://www.ktpress.rw/feed/", reliability: B, language: en, country: Rwanda, active: true }
+  - { id: "rss:challengema", topic_filter: true, name: Challenge.ma, method: rss, url: "https://www.challenge.ma/feed/", reliability: B, language: fr, country: Maroc, active: true }
+  - { id: "rss:algerie360", topic_filter: true, name: Algérie 360, method: rss, url: "https://www.algerie360.com/feed/", reliability: C, language: fr, country: Algérie, active: true }
+  - { id: "rss:techlabari", name: Tech Labari, method: rss, url: "https://techlabari.com/feed/", reliability: B, language: en, active: true }
+  - { id: "rss:linfodrome", topic_filter: true, name: Linfodrome, method: rss, url: "https://www.linfodrome.com/rss", reliability: B, language: fr, country: Côte d'Ivoire, active: true }
+  - { id: "rss:addisfortune", topic_filter: true, name: Addis Fortune, method: rss, url: "https://addisfortune.news/feed/", reliability: B, language: en, country: Éthiopie, active: true }
+  # National press, one outlet per African country (checked 2 Dec 2026). General news: only items about data, AI or digital are kept (topic_filter).
+  - { id: "rss:journaldumali", topic_filter: true, name: "Journal du Mali", method: rss, url: "https://www.journaldumali.com/feed/", reliability: B, language: fr, country: "Mali", active: true }
+  - { id: "rss:lefaso", topic_filter: true, name: "leFaso.net", method: rss, url: "https://lefaso.net/spip.php?page=backend", reliability: B, language: fr, country: "Burkina Faso", active: true }
+  - { id: "rss:beninwebtv", topic_filter: true, name: "Bénin Web TV", method: rss, url: "https://www.beninwebtv.com/feed/", reliability: B, language: fr, country: "Bénin", active: true }
+  - { id: "rss:icilome", topic_filter: true, name: "Icilome", method: rss, url: "https://icilome.com/feed/", reliability: B, language: fr, country: "Togo", active: true }
+  - { id: "rss:lesahel", topic_filter: true, name: "Le Sahel", method: rss, url: "https://www.lesahel.org/feed/", reliability: B, language: fr, country: "Niger", active: true }
+  - { id: "rss:guineenews", topic_filter: true, name: "Guinéenews", method: rss, url: "https://guineenews.org/feed/", reliability: B, language: fr, country: "Guinée", active: true }
+  - { id: "rss:frontpageafrica", topic_filter: true, name: "FrontPage Africa", method: rss, url: "https://frontpageafricaonline.com/feed/", reliability: B, language: en, country: "Liberia", active: true }
+  - { id: "rss:sltelegraph", topic_filter: true, name: "The Sierra Leone Telegraph", method: rss, url: "https://www.thesierraleonetelegraph.com/feed/", reliability: B, language: en, country: "Sierra Leone", active: true }
+  - { id: "rss:foroyaa", topic_filter: true, name: "Foroyaa", method: rss, url: "https://foroyaa.net/feed/", reliability: B, language: en, country: "Gambie", active: true }
+  - { id: "rss:lecalame", topic_filter: true, name: "Le Calame", method: rss, url: "https://lecalame.info/rss.xml", reliability: B, language: fr, country: "Mauritanie", active: true }
+  - { id: "rss:expressodasilhas", topic_filter: true, name: "Expresso das Ilhas", method: rss, url: "https://www.expressodasilhas.cv/feed", reliability: B, language: pt, country: "Cap-Vert", active: true }
+  - { id: "rss:datacameroon", topic_filter: true, name: "DataCameroon", method: rss, url: "https://www.datacameroon.com/feed/", reliability: B, language: fr, country: "Cameroun", active: true }
+  - { id: "rss:actualitecd", topic_filter: true, name: "Actualite.cd", method: rss, url: "https://actualite.cd/rss.xml", reliability: B, language: fr, country: "RD Congo", active: true }
+  - { id: "rss:voxcongo", topic_filter: true, name: "Vox Congo", method: rss, url: "https://www.vox.cg/feed/", reliability: B, language: fr, country: "Congo", active: true }
+  - { id: "rss:gabonmediatime", topic_filter: true, name: "Gabon Media Time", method: rss, url: "https://www.gabonmediatime.com/feed/", reliability: B, language: fr, country: "Gabon", active: true }
+  - { id: "rss:tchadtribune", topic_filter: true, name: "Tchad Tribune", method: rss, url: "https://www.tchadtribune.com/feed/", reliability: B, language: fr, country: "Tchad", active: true }
+  - { id: "rss:corbeaunews", topic_filter: true, name: "Corbeau News Centrafrique", method: rss, url: "https://corbeaunews-centrafrique.org/feed/", reliability: C, language: fr, country: "Centrafrique", active: true }
+  - { id: "rss:telanon", topic_filter: true, name: "Téla Nón", method: rss, url: "https://www.telanon.info/feed/", reliability: B, language: pt, country: "Sao Tomé-et-Principe", active: true }
+  - { id: "rss:iwacu", topic_filter: true, name: "Iwacu", method: rss, url: "https://www.iwacu-burundi.org/feed/", reliability: B, language: fr, country: "Burundi", active: true }
+  - { id: "rss:dailynewstz", topic_filter: true, name: "Daily News Tanzania", method: rss, url: "https://dailynews.co.tz/feed/", reliability: B, language: en, country: "Tanzanie", active: true }
+  - { id: "rss:somaliguardian", topic_filter: true, name: "Somali Guardian", method: rss, url: "https://www.somaliguardian.com/feed/", reliability: B, language: en, country: "Somalie", active: true }
+  - { id: "rss:dabanga", topic_filter: true, name: "Dabanga", method: rss, url: "https://www.dabangasudan.org/en/feed", reliability: B, language: en, country: "Soudan", active: true }
+  - { id: "rss:eyeradio", topic_filter: true, name: "Eye Radio", method: rss, url: "https://eyeradio.org/feed/", reliability: B, language: en, country: "Soudan du Sud", active: true }
+  - { id: "rss:shabait", topic_filter: true, name: "Shabait (ministère de l'Information)", method: rss, url: "https://shabait.com/feed/", reliability: C, language: en, country: "Érythrée", active: true }
+  - { id: "rss:libyaherald", topic_filter: true, name: "Libya Herald", method: rss, url: "https://www.libyaherald.com/feed/", reliability: B, language: en, country: "Libye", active: true }
+  - { id: "rss:newsdiggers", topic_filter: true, name: "News Diggers", method: rss, url: "https://diggers.news/feed/", reliability: B, language: en, country: "Zambie", active: true }
+  - { id: "rss:nyasatimes", topic_filter: true, name: "Nyasa Times", method: rss, url: "https://www.nyasatimes.com/feed/", reliability: B, language: en, country: "Malawi", active: true }
+  - { id: "rss:clubofmozambique", topic_filter: true, name: "Club of Mozambique", method: rss, url: "https://clubofmozambique.com/feed/", reliability: B, language: en, country: "Mozambique", active: true }
+  - { id: "rss:mmegi", topic_filter: true, name: "Mmegi", method: rss, url: "https://www.mmegi.bw/rssFeed/1", reliability: B, language: en, country: "Botswana", active: true }
+  - { id: "rss:neweralive", topic_filter: true, name: "New Era", method: rss, url: "https://neweralive.na/feed/", reliability: B, language: en, country: "Namibie", active: true }
+  - { id: "rss:publiceye", topic_filter: true, name: "Public Eye", method: rss, url: "https://www.publiceyenews.com/feed/", reliability: B, language: en, country: "Lesotho", active: true }
+  - { id: "rss:timesofeswatini", topic_filter: true, name: "Times of Eswatini", method: rss, url: "https://www.times.co.sz/feed/", reliability: B, language: en, country: "Eswatini", active: true }
+  - { id: "rss:midimadagasikara", topic_filter: true, name: "Midi Madagasikara", method: rss, url: "https://midi-madagasikara.mg/feed/", reliability: B, language: fr, country: "Madagascar", active: true }
+  - { id: "rss:defimedia", topic_filter: true, name: "Defimedia", method: rss, url: "https://defimedia.info/rss.xml", reliability: B, language: fr, country: "Maurice", active: true }
+  - { id: "rss:comoresinfos", topic_filter: true, name: "Comoresinfos", method: rss, url: "https://www.comoresinfos.net/feed/", reliability: B, language: fr, country: "Comores", active: true }
+  - { id: "rss:dailynewsegypt", name: Daily News Egypt, method: rss, url: "https://www.dailynewsegypt.com/feed/", reliability: B, language: en, active: true }
+  # Regulators (level A)
+  - { id: "rss:cnil", name: CNIL, method: rss, url: "https://www.cnil.fr/fr/rss.xml", reliability: A, language: fr, active: true }
+  # Official sources (level A): regulators, ministries, African Union, Smart Africa… add their RSS feeds here.
+  # - { id: "rss:...", name: "...", method: rss, url: "...", reliability: A, language: fr, active: true }
+
+opportunities:
+  - { id: "rss:opportunitydesk", name: Opportunity Desk, method: rss, url: "https://opportunitydesk.org/feed/", active: true }
+  - { id: "rss:opportunitiesforafricans", name: Opportunities For Africans, method: rss, url: "https://www.opportunitiesforafricans.com/feed/", active: true }
+  - { id: "rss:scholars4dev", name: Scholars4Dev, method: rss, url: "https://www.scholars4dev.com/feed/", active: true }
+  - { id: "rss:fundsforngos", name: fundsforNGOs, method: rss, url: "https://www2.fundsforngos.org/feed/", active: true }
+  - { id: "rss:opportunitiesforyouth", name: Opportunities for Youth, method: rss, url: "https://opportunitiesforyouth.org/feed/", active: true }
+  - { id: "zindi", name: Zindi, method: api, url: "https://zindi.africa/competitions", reliability: A, language: en, active: true, notes: "Concours de data science ouverts" }
+  - { id: "devpost", name: Devpost, method: api, url: "https://devpost.com/hackathons", reliability: A, language: en, active: true, notes: "Hackathons IA ou sur l'Afrique ; éligibilité vérifiée sur la page" }
+  # Kaggle competitions are added automatically when KAGGLE_USERNAME and KAGGLE_KEY are set.
+
+events:
+  # Event pages publishing schema.org Event (Luma calendars, conference sites). Add the calendars you follow.
+  # - { id: "luma:CALENDAR", name: "Calendar name", listing: "https://luma.com/CALENDAR", pattern: "luma.com/[a-z0-9]{8}$", active: true }
+  # Luma city pages: only events about data, AI or tech are kept (see pipeline_more.events).
+  - { id: "luma:nairobi", name: "Luma Nairobi", method: jsonld, listing: "https://luma.com/nairobi", pattern: "luma.com/[a-z0-9]{8}$", max: 20, language: en, active: true }
+  - { id: "luma:lagos", name: "Luma Lagos", method: jsonld, listing: "https://luma.com/lagos", pattern: "luma.com/[a-z0-9]{8}$", max: 20, language: en, active: true }
+
+videos:
+  # Official YouTube channels (needs YOUTUBE_API_KEY). channel_id starts with "UC".
+  # - { channel_id: "UC…", topic: "IA" }
